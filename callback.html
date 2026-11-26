@@ -1,0 +1,34 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <title>Attuale Analytics</title>
+</head>
+<body>
+    <h2>Attuale Analytics</h2>
+    <p id="status">Aguardando autorização...</p>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+        const state = params.get("state");
+
+        if (code && state) {
+            const destino = new URL(
+                "http://127.0.0.1:5000/mercadolivre/callback"
+            );
+
+            destino.searchParams.set("code", code);
+            destino.searchParams.set("state", state);
+
+            history.replaceState(null, "", location.pathname);
+            window.location.replace(destino.href);
+        } else {
+            document.getElementById("status").textContent =
+                "Nenhuma autorização válida recebida.";
+        }
+    </script>
+</body>
+</html>
